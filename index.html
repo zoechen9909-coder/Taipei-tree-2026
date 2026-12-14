@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taipei's tree fight</title>
+<meta name="claude:search" content="A long-form news feature, set as a web article, on how tree felling in Taipei became a polarized election issue and what it revealed about urban tree management. Readers scroll through reporting, photos and two interactive charts of tree additions and removals and of pruning contract spending. It looks like a newspaper feature with a full-width photo opening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#111612);--ink:light-dark(#18201a,#e7ebe5);--mute:light-dark(#5b665d,#9aa79c);
+--deep:#12301f;--leaf:light-dark(#0b8a52,#2fbf7a);--cut:light-dark(#c8232c,#f0555c);--grey:light-dark(#a3a8a4,#5f6862);
+--line:light-dark(#dcdfd9,#2a332c);--card:light-dark(#fff,#18201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Newsreader,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans,figcaption,.kicker,nav{font-family:Archivo,system-ui,sans-serif}
+a{color:var(--leaf)}
+header{background:var(--deep);color:#f2f5ef}
+.hero{position:relative;max-height:78vh;overflow:hidden}
+.hero img{display:block;width:100%;height:min(62vh,640px);object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#12301f 100%)}
+.head{max-width:1000px;margin:-180px auto 0;position:relative;z-index:1;padding:0 20px 40px}
+.kicker{font-size:14px;font-weight:600;color:#8fe0b4;margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.04;font-weight:800;font-stretch:108%;margin:0 0 18px;letter-spacing:-.01em}
+.by{font-size:15px;color:#c3d1c6;margin:0}
+.cap-hero{font:13px/1.4 Archivo,sans-serif;color:#a9bbad;margin:14px 0 0}
+.keys{background:var(--deep);color:#e9efe7;border-top:1px solid #2c4a37}
+.keys ul{max-width:1000px;margin:0 auto;padding:28px 20px 40px;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px}
+.keys li{font-size:16px;line-height:1.5;border-top:3px solid #3fae74;padding-top:12px}
+.keys b{display:block;font:700 17px/1.3 Archivo,sans-serif;margin-bottom:6px;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:22px;max-width:1000px;margin:0 auto;padding:12px 20px;font-size:14px;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:600}nav a:hover{color:var(--leaf)}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+article{max-width:680px;margin:0 auto;padding:40px 20px 20px}
+article p{margin:0 0 1.15em}
+.dateline{font-weight:700;font-family:Archivo,sans-serif;font-size:.9em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;font-stretch:104%;margin:2.2em 0 .7em;scroll-margin-top:70px}
+figure{margin:2em 0}
+figure img{display:block;width:100%;height:auto;border-radius:2px}
+figcaption{font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px}
+figure.wide{max-width:960px;margin-left:50%;transform:translateX(-50%);width:calc(100vw - 40px)}
+blockquote{margin:1.6em 0;padding:0 0 0 20px;border-left:4px solid var(--leaf);font-size:1.3em;line-height:1.35;font-style:italic}
+blockquote cite{display:block;font:600 14px Archivo,sans-serif;font-style:normal;color:var(--mute);margin-top:8px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 20px 16px}
+.chart h3{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:800}
+.chart .sub{font:15px/1.4 Archivo,sans-serif;color:var(--mute);margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:14px Archivo,sans-serif;align-items:center;margin-bottom:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg:focus-visible,.bar:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+svg{display:block;width:100%;overflow:visible;font-family:Archivo,sans-serif}
+svg text{fill:var(--mute);font-size:12px}
+svg .ax{stroke:var(--line)}svg .zero{stroke:var(--ink);stroke-width:1.2}
+.bar{cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.45 Archivo,sans-serif;padding:8px 11px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.tip b{font-size:14px}
+.plot{position:relative}
+.foot{font:12.5px/1.45 Archivo,sans-serif;color:var(--mute);margin:12px 0 0}
+.end{background:var(--deep);color:#dfe8de;margin-top:50px}
+.end div{max-width:680px;margin:0 auto;padding:30px 20px;font:14px/1.6 Archivo,sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero img{animation:zoom 3.4s cubic-bezier(.2,.65,.2,1) both}
+@keyframes zoom{from{transform:scale(1.18);filter:brightness(.15) saturate(.4)}55%{filter:brightness(.85) saturate(.9)}to{transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.head .kicker{animation:rise .8s .9s cubic-bezier(.2,.7,.2,1) both}
+h1 .w{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(1.1s + var(--i)*.07s)}
+.head .by{animation:rise .8s 2.1s cubic-bezier(.2,.7,.2,1) both}
+.keys li{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(2.3s + var(--i)*.15s)}
+.cv .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.cv .big{font:800 clamp(40px,7vw,64px)/1 Archivo,sans-serif;font-stretch:110%;color:var(--cut);margin:0}
+.cv .big small{font-size:.35em;font-weight:700;color:var(--ink);margin-left:6px}
+.cv .lead{font:16px/1.45 Archivo,sans-serif;margin:6px 0 18px}
+.park{display:grid;grid-template-columns:repeat(37,minmax(0,1fr));gap:2px;padding:10px;background:light-dark(#e9efe8,#1d2a21);border-radius:6px}
+.park i{aspect-ratio:1;background:var(--leaf);border-radius:50%;transition:background .5s,transform .5s,opacity .5s}
+.park i.gone{background:transparent;box-shadow:inset 0 0 0 1px var(--cut);transform:scale(.55);opacity:.8}
+.pitches{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.pitch{aspect-ratio:105/68;border:1.5px solid var(--grey);border-radius:2px;position:relative;overflow:hidden}
+.pitch::before{content:"";position:absolute;inset:0;width:0;background:var(--cut);opacity:.85;transition:width .5s}
+.pitch::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px solid var(--grey)}
+.cv.on .pitch::before{width:var(--w)}
+.cv .k{display:flex;flex-wrap:wrap;gap:6px 18px;font:13.5px Archivo,sans-serif;color:var(--mute);margin-top:12px}
+.cv [hidden]{display:none}
+.park.city{grid-template-columns:repeat(40,minmax(0,1fr));gap:2px}
+.park i.hit{background:var(--cut);transform:scale(1.9);position:relative;z-index:1}
+.pitch::before{transition-delay:inherit}
+@media(prefers-reduced-motion:reduce){.park i,.pitch::before{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.hero img,.head *,h1 .w,.keys li{animation:none!important}}
+
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#0d1a12;transition:opacity 1s ease}
+#intro.done{opacity:0;pointer-events:none}
+#intro .cam{position:absolute;inset:0}
+#intro .cam.walk{animation:bob 1.1s ease-in-out 3}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(.2deg)}}
+#intro img{width:100%;height:100%;object-fit:cover;object-position:51.5% 60%;transform-origin:51.5% 60%;transition:transform 3.3s cubic-bezier(.4,.1,.4,1),filter 3.3s;display:block}
+#intro .cam.walk img{filter:blur(.6px)}
+#intro .go{position:absolute;left:50%;bottom:11%;width:120px;height:120px;margin-left:-60px;border:0;background:none;cursor:pointer;perspective:420px;-webkit-tap-highlight-color:transparent}
+#intro .go svg{width:100%;height:100%;transform:rotateX(62deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));animation:pulse 1.6s ease-in-out infinite;transition:opacity .3s}
+#intro .go:hover svg,#intro .go:focus-visible svg{animation-duration:.8s}
+#intro .go:focus-visible{outline:3px solid #8fe0b4;outline-offset:4px;border-radius:50%}
+#intro .go[disabled] svg{opacity:.25;animation:none}
+@keyframes pulse{0%,100%{transform:rotateX(62deg) translateY(0)}50%{transform:rotateX(62deg) translateY(-14px)}}
+#intro .hint{position:absolute;left:0;right:0;bottom:4%;text-align:center;color:#fff;font:600 15px Archivo,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.7);margin:0;transition:opacity .4s}
+#intro .skip{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}
+#intro .steps{position:absolute;top:24px;left:20px;display:flex;gap:6px}
+#intro .steps i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .4s}
+#intro .steps i.on{background:#fff}
+html.intro body{overflow:hidden}
+html.intro .hero img,html.intro .head *,html.intro h1 .w,html.intro .keys li{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#intro img,#intro .cam,#intro .go svg{transition:none!important;animation:none!important}}
+.scene{background:#000;color:#fff}
+.lede{min-height:100vh;display:grid;place-items:center;padding:80px 20px;scroll-margin-top:0}
+.lede div{max-width:680px;width:100%}
+.lede .dl{font:600 14px Archivo,sans-serif;color:#9aa79c;margin:0 0 18px}
+.lede p.t{font:400 18px/1.65 Newsreader,Georgia,serif;margin:0}
+.lede .r{opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lede.in .r{opacity:1;transform:none}.lede.in .r+.r{transition-delay:.25s}
+.vid{padding:0 0 70px}
+.vid .box{position:relative;max-width:1240px;margin:0 auto}
+.vid video{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;background:#000}
+.vid .ctl{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.vid button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}
+.vid button:focus-visible{outline:3px solid #8fe0b4;outline-offset:2px}
+.vid figcaption{max-width:1240px;margin:12px auto 0;padding:0 20px;color:#9aa79c}
+@media(prefers-reduced-motion:reduce){.lede .r{transition:none;opacity:1;transform:none}}
+.fd{opacity:0;transition:opacity 1s ease}.fd.vis{opacity:1}
+@media(prefers-reduced-motion:reduce){.fd{opacity:1;transition:none}}
+.prune .bar2{position:relative;height:14px;border-radius:7px;background:var(--line);margin:22px 0 6px;overflow:visible}
+.prune .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--leaf);transition:width .5s,background .3s}
+.prune .mk{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.prune .mk span{position:absolute;top:-20px;left:-14px;font:600 12px Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+.prune .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;font:15px Archivo,sans-serif}
+.prune .pct{font:800 34px/1 Archivo,sans-serif;font-stretch:110%}
+.prune .msg{font:600 15px/1.4 Archivo,sans-serif;min-height:2.8em;margin:8px 0 6px}
+.prune svg{touch-action:manipulation;max-height:70vh}
+.prune .br line.b{stroke:light-dark(#6b4a33,#9b7a5e);stroke-linecap:round}
+.prune .br line.h{stroke:transparent;stroke-linecap:round;cursor:pointer}
+.prune .br circle{cursor:pointer}
+.prune .br.hl>line.b{stroke:var(--cut)}
+.prune .br.hl>circle{fill:var(--cut)}
+.prune .br.fall{transform-box:fill-box;transform-origin:50% 0;animation:fall .9s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(260px) rotate(24deg);opacity:0}}
+.prune .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.prune .br.fall{animation-duration:.01s}.prune .fill{transition:none}}
+.prune .br.felled{transform-box:fill-box;transform-origin:50% 100%;animation:fell 1.5s cubic-bezier(.5,0,.9,.6) forwards;pointer-events:none}
+@keyframes fell{to{transform:rotate(84deg)}}
+.prune .warn{border:2px solid var(--cut);border-radius:6px;padding:12px 14px;margin:10px 0 4px;font:15px/1.5 Archivo,sans-serif;background:color-mix(in srgb,var(--cut) 10%,transparent)}
+.prune .warn b{color:var(--cut);font-size:16px;display:block;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.prune .br.felled{animation-duration:.01s}}
+.pitg svg{touch-action:manipulation;overflow:hidden}
+.pitg .stat{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font:15px Archivo,sans-serif;margin:4px 0 2px}
+.pitg .stat b{font:800 28px/1 Archivo,sans-serif;font-stretch:110%}
+.pitg .log{list-style:none;padding:0;margin:10px 0 0;font:15px/1.45 Archivo,sans-serif;min-height:3em}
+.pitg .log li{padding:3px 0}.pitg .log li b{display:inline-block;min-width:4.6em;color:var(--mute)}
+.pitg .log li.bad{color:var(--cut)}
+.pitg .tg[disabled]{opacity:.4;cursor:default}
+.pitg .bar2 .fill{background:#b07a3c}
+.gk-sky{fill:light-dark(#eaf3fb,#16202a)}.gk-soil{fill:light-dark(#eee0ae,#8a7a4e)}.gk-pit{fill:light-dark(#d9c283,#a48e58)}
+.gk-root{fill:none;stroke:light-dark(#4a2c17,#3a2212)}.gk-slab{fill:light-dark(#c9c6bf,#6d6a64);stroke:light-dark(#9d9a93,#4d4a45)}
+.gk-crack{fill:none;stroke:var(--cut);stroke-width:2.5;stroke-linejoin:round}.gk-trunk{fill:light-dark(#6b4a33,#9b7a5e)}.gk-wind{stroke:var(--mute);stroke-width:2;opacity:.7}
+.side{width:min(1100px,calc(100vw - 40px));margin:2em 0 2em 50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.side .sv{position:sticky;top:80px;margin:0}
+.side video{display:block;width:100%;height:auto;border-radius:2px;background:#000}
+@media(max-width:820px){.side{grid-template-columns:minmax(0,1fr)}.side .sv{position:static;order:-1}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Walk into the park">
+  <div class="cam" id="cam"><img src="img/walk.jpg" alt="A tree-shaded footpath through a park, benches on the right and a playground on the left"></div>
+  <button class="skip" id="skip">Skip intro</button>
+  <button class="go" id="go" aria-label="Walk forward"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 92 62 68 62 68 92 32 92 32 62 8 62Z" fill="#fff" fill-opacity=".92" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></button>
+  <p class="hint" id="hint">Click the arrow to walk in</p>
+</div>
+<header>
+  <div class="hero"><img src="img/hero.jpg" alt="A girl sits barefoot on a thick branch high in the canopy of an old tree"></div>
+  <div class="head">
+    <p class="kicker">Taipei · Urban trees</p>
+    <h1>How tree felling became a polarized fight in Taipei<br>— and what it revealed</h1>
+    <p class="by">By Zoe Chen · Taipei, Dec 7 (NCCU)</p>
+  </div>
+</header>
+<section class="keys" aria-label="Key points">
+  <ul>
+    <li><b>A local fight became a citywide one.</b>The plan to remove 119 trees for an underground parking lot under Meilun Park in Shilin set off public anger. It also drew attention to tree removals across Taipei.</li>
+    <li><b>The issue turned political fast.</b>Rumors spread on social media, the city's denials backfired, and the dispute became part of the mayoral race.</li>
+    <li><b>The real problems are in how trees are managed.</b>Satellite data shows Taipei lost 13.7 hectares of tree canopy in two years. Experts point to unreliable government figures, harsh "topping" cuts, transplanted trees dying at a rate of 80–90%.</li>
+    <li><b>Residents are pushing for longer-term care.</b>Neighbors are holding tree-hugging events and crowdfunding to save old trees. Trees live for decades or centuries, while politics runs on election cycles.</li>
+  </ul>
+</section>
+
+<section class="scene lede" id="meilun">
+  <div><p class="dl r">TAIPEI, Dec 7 (NCCU)</p>
+  <p class="t r">On October 28th, a public briefing about a parking lot construction plan, held in a small community center in Taipei, ignited the anger of local residents. A new parking lot was planned to be built under Meilun Park, a relaxing local place in Shilin district with history and old trees.</p></div>
+</section>
+<section class="scene vid" id="briefing">
+  <figure style="margin:0"><div class="box">
+    <video id="clip" src="img/clip.mp4" muted playsinline preload="auto" aria-label="Video of the public briefing: residents stand and speak while officials present the parking lot plan"></video>
+    <div class="ctl"><button id="snd" aria-pressed="false">Sound on</button><button id="rpl" hidden>Replay</button></div>
+  </div>
+  <figcaption>The public briefing on the parking lot plan in Shilin, October 28.</figcaption></figure>
+</section>
+<nav><div class="scroll"><a href="#meilun">Meilun Park</a><a href="#structural">Structural problems</a><a href="#grassroots">Grassroots</a></div></nav>
+<article>
+<p>The tree removal plan raised concern of residents. Tsai, who has lived in this neighborhood for decades, was shocked by the number: "We noticed before that some trees had been marked — dozens of them. Then at the meeting, they said it was 119 trees."</p>
+<figure><img src="img/image3.jpg" alt="Tsai speaking to officials at the community briefing" loading="lazy"><figcaption>Tsai, a local resident in Shilin whose husband pushed for tree planting at Meilun Park, rebuked the officials and was followed by other residents. Photo credit: Zoe Chen.</figcaption></figure>
+<p>The secretary general of Taiwan Tree Hugger Association, Pan Han-Jiang, stood up and urged the city government to clearly publish the removal and transplanting plan. "Right now there's widespread tree felling in Taipei, and people are anxious."</p>
+<p>"People were informed when construction was already about to start." A young man, a member of the Green Party, Wang Cheng-Ting, also stood up and shouted at city officials: "What you did was wrong, the process was flawed, and the Taipei City Government can't just hide!" The crowd joined in. The speech was recorded and posted on social media later. It quickly spread and gained attention.</p>
+<p>The case of Meilun Park is not an individual case, but a part of a long-standing controversy. Since summer, citizens have noticed that more and more trees have been pruned or transplanted incorrectly, or even cut down, including older, beloved trees in local neighbourhoods. According to statistics revealed by the city councilor Hung Wang-Cheng, in 2024 there were 1,425 trees removed, and the number rose to 2,691 in 2025.</p>
+
+<figure class="wide"><div class="flo-lazy" data-id="31167430" style="min-height:560px"><noscript><img src="https://public.flourish.studio/visualisation/31167430/thumbnail" width="100%" alt="chart visualization" /></noscript></div></figure>
+
+<p>People were worried, and speculations grew. In mid-July, posts on Threads suggested more than 4,000 trees were cut in the last two years to clear the way for drone surveillance from China.</p>
+<p>The city government debunked the rumors, but the denials backfired. More netizens posted photos of trees being pruned or cut down on social media, claiming that Mayor Chiang Wan-an was doing this deliberately.</p>
+<p>The opposition saw the chance, and the issue quickly turned into a part of the election campaign. Puma Shen, the Democratic Progressive Party's (DPP) candidate for Taipei mayor, criticised Taipei's management of street trees, saying it lacks comprehensive planning and supporting measures, and announced his tree-planting policy "urban micro-forest", which aims to raise green coverage through laws and funding.</p>
+
+<h2 id="structural">Beyond politics, the structural problems of urban tree management</h2>
+<p>To find out whether the amount of trees really decreased, Shen Sheng-feng, a researcher at Academia Sinica's Biodiversity Research Center, used Sentinel-2 satellite imagery to analyze the green coverage of the city. He found that the tree canopy in the city has decreased by 13.7 hectares in the last two years.</p>
+
+<figure class="wide chart cv" id="canopy">
+  <h3>Taipei's urban tree canopy shrank by 13.7 hectares in two years</h3>
+  <p class="sub">Tree canopy inside the built-up city, excluding the forested mountain edge, from Sentinel-2 satellite imagery</p>
+  <p class="big" id="cvNum">628<small>hectares</small></p>
+  <p class="lead" id="cvLead">Urban canopy in 2024.</p>
+  <div class="tabs" role="group" aria-label="Compare with">
+    <button class="tg" data-v="city" aria-pressed="true">Whole city canopy</button>
+    <button class="tg" data-v="park" aria-pressed="false">Daan Forest Park</button>
+    <button class="tg" data-v="pitch" aria-pressed="false">Football pitches</button>
+    <button class="tg" id="cvPlay" aria-label="Replay animation">Replay</button>
+  </div>
+  <div data-p="city"><div class="park city" id="city" role="img" aria-label="Taipei's 628 hectares of urban canopy drawn as 628 dots of one hectare each; about 14 dots scattered across the grid are emptied to show the 13.7 hectares lost"></div>
+    <div class="k"><span><i class="sw" style="background:var(--leaf);border-radius:50%"></i>1 ha of canopy</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--cut);border-radius:50%"></i>1 ha lost, 2024–2026</span></div></div>
+  <div data-p="park" hidden><div class="park" id="park" role="img" aria-label="Daan Forest Park drawn as 259 dots of 0.1 hectare each; 137 of them are emptied to show the lost canopy"></div>
+    <div class="k"><span><i class="sw" style="background:var(--leaf);border-radius:50%"></i>0.1 ha</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--cut);border-radius:50%"></i>0.1 ha lost</span></div></div>
+  <div data-p="pitch" hidden><div class="pitches" id="pitches" role="img" aria-label="About 19 standard football pitches filled in to show the lost canopy area"></div>
+    <div class="k"><span>Each pitch: 105 × 68 m (0.714 ha)</span></div></div>
+  <p class="foot">Canopy fell from 628 ha in 2024 to about 615 ha in 2026, a net loss of 13.7 ha (2.2%), with a larger drop in the second year. At roughly 10 m² per crown, that is the canopy of more than 13,000 trees. Satellites show land cover only; they cannot tell felling, transplanting, pruning or typhoon damage apart. Lost dots are placed at random: the loss is spread across the city. Daan Forest Park ≈ 25.9 ha. Source: Shen Sheng-feng, Biodiversity Research Center, Academia Sinica.</p>
+</figure>
+<p>Shen noted that for the government, planting a sapling counts the same as one 50-year-old tree. "But in the end, the best measure of how trees affect the ecosystem and people is probably the tree canopy — how much shade they provide. That's far more meaningful than counting trees."</p>
+<p>However, he admitted that the decrease of canopy still cannot tell the exact number of trees that were cut, pruned or felled by disaster. The data from the government was never sufficient and credible. "Their numbers change all the time," he said, recalling his discussion with the park department.</p>
+<p>The Office stressed that canopy losses included not only private land development but also central government projects, implying that some responsibility falls to the central government. Defending its widely criticized pruning practices, the office said the pruning is meant to prevent typhoon damage. Under its guidelines, 25% of a tree's branches are removed, or 35% for fast-growing species.</p>
+<figure class="wide chart prune" id="prune">
+  <h3>Try it: prune this street tree</h3>
+  <p class="sub">Taipei's guideline removes 25% of a tree's branches when pruning, or 35% for fast-growing species. Tap a branch to cut it, and everything growing from it falls.</p>
+  <div class="bar2" aria-hidden="true"><div class="fill" id="pfill"></div><div class="mk" style="left:25%"><span>25%</span></div><div class="mk" style="left:35%"><span>35%</span></div></div>
+  <div class="row"><span><span class="pct" id="ppct">0%</span> of the crown removed</span></div>
+  <p class="msg" id="pmsg" aria-live="polite">Tap a branch to cut it.</p>
+  <div class="warn" id="pwarn" role="alert" hidden><b>You felled the whole tree.</b>But that's okay. Mistakes like this happen on Taipei's streets too.</div>
+  <svg id="ptree" viewBox="0 0 600 520" role="img" aria-label="A street tree you can prune by tapping its branches"></svg>
+  <div class="btns"><button class="tg" id="pcut">Cut a branch</button><button class="tg" id="ptop">Show topping</button><button class="tg" id="preset">Grow it back</button></div>
+  <p class="foot">Crown share is measured by leaf area in this drawing. Illustration, not to scale.</p>
+</figure>
+<p>Topping, which removes most of a tree's crown, is a common sight among Taipei's street trees. Pan, from tree protection group "Taiwan Tree Huggers", said the regulation on pruning is like a "tiger without teeth". "In any other kind of project, like sidewalks or civil engineering, payments are made in stages: if the work fails inspection, the deposit is deducted," he said, pointing out the problems in supervision and the city officials' inspections. "With tree pruning, that almost never happens."</p>
+<p>For trees that are not cut down but transplanted instead, only few of them survive. "The death rate is about 80–90%," Pan said, pointing to the poor quality of work. "Trees which are 30 to 50 years old or more need at least two rounds of root pruning and root recovery before they can be transplanted, but in public transplanting work, these steps were done at once." He urged the officials to put more resources and attention on trees, and fix the problem through institutional reform.</p>
+
+<figure><img src="img/image1.jpg" alt="Pan Han-Jiang pointing at the trunk of a large banyan tree" loading="lazy"><figcaption>Pan Han-Jiang, an important tree protection activist, explaining the systematic problems of tree management. Photo credit: James Pomfret.</figcaption></figure>
+<p>Teddy Lin, an independent city councilor candidate who has repeatedly criticized the management of street trees on social media, cited a tree at the intersection of Fujin Street and Sanmin Road as an example. "The contractors don't really follow these rules. They always use typhoon prevention, emergency safety, all sorts of excuses to cut trees. But behind it, it's very political." He alleged that one of the branches was cut off not because it was at risk of falling, but because a politician had ordered it.</p>
+<p>In cases of improper or mistaken cutting, Teddy Lin pointed out, the penalties are a mere slap on the wrist for contractors. According to public tender records, the budget for street tree pruning in 2026 is over 2 billion, with four contractors winning the contracts. Moreover, in the past six years, records show that nearly the same pruning contractors have won the contracts each time, with renewals being the norm. "If I'm a contractor and I get fined a little over NT$200,000, that's cheap — a great deal," said Teddy Lin. "And we can keep cutting all the way until 2028."</p>
+
+<figure class="wide"><div class="flo-lazy" data-id="31167913" style="min-height:560px"><noscript><img src="https://public.flourish.studio/visualisation/31167913/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+  <figcaption>Although budgets for tree care and pruning have increased, tree advocates still question the quality of the work.</figcaption></figure>
+
+<p>The officials claimed most of the removals of trees were due to disasters or diseases such as brown root rot. Shen said the government has to weigh the risk of tree felling: "It's better to just cut down every tree that raises any concern, instead of paying state compensation afterwards."</p>
+<figure><img src="img/image2.jpg" alt="Stump and remains of a large fig tree at Songshan Cultural and Creative Park" loading="lazy"><figcaption>A superb fig tree at Songshan Cultural and Creative Park, which had lived through the Japanese colonial era and was officially protected, was cut down in July because of brown root rot, a common tree disease in Taiwan. Photo credit: Zoe Chen.</figcaption></figure>
+<p>Walking along the street, numerous trees with limited growing space can be found. Kuo Yi-chun, a professor at National Taiwan University's Graduate Institute of Building and Planning, noted that at the early stage of urban greenery, the growth of trees was not part of city planning. "They were treated like decorations," she said.</p>
+<figure><img src="img/image6.jpg" alt="A street tree hemmed in by pavement and buildings" loading="lazy"><figcaption>Trees in urban areas often have limited space to live, which could lead to root heave, disease and even felling. Photo credit: Zoe Chen.</figcaption></figure>
+<p>While the trees are getting older with the city, Kuo suggested the idea of "urban acupuncture". "It is similar to treating elderly people," she explained. "Instead of sweeping, large-scale construction projects meant to show off political resolve, it takes a careful, caring approach." For example, methods such as support braces and permeable paving could give trees a friendlier space to grow, which could reduce the risk of felling caused by diseases.</p>
+
+<figure class="wide chart prune pitg" id="pitgame">
+  <h3>Try it: give a street tree room to grow</h3>
+  <p class="sub">Dig the tree pit, plant a sapling, then fast-forward 25 years. Each dig widens the square pit by 25 cm.</p>
+  <div class="bar2" aria-hidden="true"><div class="fill" id="gfill"></div><div class="mk" style="left:24%"><span>1.5 m²</span></div><div class="mk" style="left:64%"><span>4 m²</span></div></div>
+  <div class="stat"><span><b id="garea">0.25 m²</b> pit</span><span id="gsize">0.5 m × 0.5 m, 1 m deep</span><span>Year <b id="gyear">0</b></span></div>
+  <svg id="gsvg" viewBox="0 0 600 400" role="img" aria-label="Cross-section of a sidewalk with a tree pit, a tree above and its roots below"></svg>
+  <div class="btns"><button class="tg" id="gdig">Dig wider</button><button class="tg" id="gplant">Plant sapling</button><button class="tg" id="gff" disabled>Fast-forward 25 years</button><button class="tg" id="greset">Start over</button></div>
+  <ol class="log" id="glog" aria-live="polite"><li>Tap the pit or press “Dig wider”. Most guidelines ask for at least 1.5 m².</li></ol>
+  <p class="foot">An illustration, not a growth model: outcomes are set by pit size, following the guidelines below.<br>
+  Sources: Ministry of the Interior, <a href="https://www.rootlaw.com.tw/LawContent.aspx?LawID=A040040100014700-1100811">Design Standards for Urban Roads and Ancillary Works</a>, Art. 21 (amended 2021): tree pits of at least 1.5 m². Taoyuan City Public Works Department, <a href="https://ws.tycg.gov.tw/001/Upload/115/relfile/13461/985280/20230323152102.pdf">Tree Planting Design and Construction Manual</a>: single pits of 4 m² for large trees and 1.5 m² for small trees; pits that are too small leave trees top-heavy, and fast-growing trees' roots break paving; a planting strip that is too narrow can lead to toppling. Bassuk, Trowbridge &amp; Grabosky, <a href="https://www.asla.org/2014/01/30/structural-soil-part-1/">“Structural Soil”</a>, ASLA (2014): typical small pits are inadequate; trees in paved downtown sites live about 7 years on average, against up to 32 years in tree lawns.</p>
+</figure>
+
+<h2 id="grassroots">Politics brought attention, but change starts at the grassroots</h2>
+<p>As tree issues became a political weapon during the election and caused polarized discussion, it has had a bright side. In Meilun Park, a walking tour and a tree-hugging event were held a few weeks after the briefing. Local residents, volunteers, politicians and families came; they tied yellow strips on branches, prayed and hugged the old tree together in the center of the park.</p>
+<figure><img src="img/image4.jpg" alt="Residents sit and stand around the trunk of a large old tree in Meilun Park" loading="lazy"><figcaption>Residents surrounded the old tree in Meilun Park. Photo credit: Zoe Chen.</figcaption></figure>
+<p>Hsieh, a citizen who lives on the other side of the city, also brought her children to the park. "Yesterday I asked the kids how they felt about protecting the trees, and they immediately said they wanted to join." She was concerned by the decreasing green spaces in the city. "People need nature as they grow up."</p>
+<p>Hsieh encouraged the residents by sharing her experience of starting a tree protection campaign in 2022, which successfully saved two century-old trees from transplantation. "I believe that if residents speak up, it will change the government's mind," she said.</p>
+<figure><img src="img/image5.jpg" alt="Roots of an old mulberry tree breaking through concrete in a Yonghe alley" loading="lazy"><figcaption>The mulberry tree in Yonghe has roots trapped between the road and the parking lot, and has made a three-meter rupture in the concrete.</figcaption></figure>
+<div class="side"><div class="tx">
+<p>Change is already happening. In an alley in Yonghe, New Taipei City, a mulberry tree more than 50 years old is struggling to survive. Its hollow trunk put it at risk of falling, and it was initially slated for removal. Realizing they were about to lose a piece of their shared memories, local residents petitioned to save the tree and crowdfunded to hire a tree doctor.</p>
+<p>"You don't know what you've got until it's gone," a resident told officials with a wry smile at a tree assessment meeting.</p>
+<p>"Our political timescale is two years — two, four, six, eight years. But trees live on a timescale of 50, 100, 150 years." Referring to Taiwan's election cycles and term limits, Kuo said tree management should never be as short-sighted as a political debate. "Don't wait until it's gone to appreciate it."</p>
+</div>
+<figure class="sv"><video id="yv" src="img/yonghe.mp4" muted loop playsinline preload="metadata" aria-label="Silent video: residents and officials stand together outdoors in Yonghe"></video><figcaption>Residents and officials at the tree assessment meeting in Yonghe.</figcaption></figure>
+</div>
+<p class="sans" style="font-size:14px;color:var(--mute)">Reporting by Zoe Chen in Taipei</p>
+</article>
+
+
+<script>{const h=document.querySelector('h1');let n=0;h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(p=>{const t=document.createElement('div');t.innerHTML=p;return t.textContent.trim().split(/\s+/).map(w=>`<span class="w" style="--i:${n++}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')}).join('<br>');document.querySelectorAll('.keys li').forEach((l,i)=>l.style.setProperty('--i',i))}</script>
+<script>{
+const fig=document.getElementById('canopy'),city=document.getElementById('city'),park=document.getElementById('park'),pit=document.getElementById('pitches');
+const dots=(el,n)=>{el.innerHTML='<i></i>'.repeat(n);return [...el.children]};
+const cc=dots(city,628),pc=dots(park,259);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cityLost=[];while(cityLost.length<14){const k=Math.floor(rnd()*628);if(!cityLost.includes(k))cityLost.push(k)}
+const parkLost=[];for(let c=0;c<37;c++)for(let r=0;r<7;r++)parkLost.push(r*37+c);parkLost.length=137;
+const P=13.7/0.714,full=Math.floor(P);
+pit.innerHTML=Array.from({length:Math.ceil(P)},(_,i)=>`<div class="pitch" style="--w:${i<full?100:Math.round((P-full)*100)}%"></div>`).join('');
+const lead={city:['Urban canopy in 2024.','lost by 2026: about 2% of the city\'s urban canopy.'],park:['Daan Forest Park.','lost: more than half of Daan Forest Park.'],pitch:['A football pitch is 0.714 ha.','lost: about 19 football pitches.']};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num=document.getElementById('cvNum'),ld=document.getElementById('cvLead');
+let view='city',timers=[];
+function setNum(v,t){num.firstChild.textContent=v;ld.textContent=t}
+function play(){
+  timers.forEach(clearTimeout);timers=[];
+  [...cc,...pc].forEach(c=>{c.classList.remove('gone','hit');c.style.transitionDelay='0s'});fig.classList.remove('on');
+  const L=lead[view];
+  if(view==='city'){setNum('628',L[0])}else{setNum('13.7',L[0])}
+  const go=()=>{
+    if(view==='city'){
+      cityLost.forEach((k,i)=>timers.push(setTimeout(()=>{cc[k].classList.add('hit');timers.push(setTimeout(()=>cc[k].classList.replace('hit','gone'),rm?0:500))},rm?0:i*160)));
+      const t0=performance.now(),dur=rm?0:14*160+500;
+      const tick=()=>{const p=dur?Math.min(1,(performance.now()-t0)/dur):1;num.firstChild.textContent=(628-13.7*p).toFixed(p<1?0:1);if(p<1)requestAnimationFrame(tick);else setNum('−13.7',L[1].charAt(0).toUpperCase()+L[1].slice(1))};
+      requestAnimationFrame(tick);
+    }else if(view==='park'){
+      parkLost.forEach((k,i)=>{pc[k].style.transitionDelay=rm?'0s':(i*0.018)+'s';pc[k].classList.add('gone')});
+      timers.push(setTimeout(()=>setNum('13.7',L[1].charAt(0).toUpperCase()+L[1].slice(1)),rm?0:137*18));
+    }else{
+      pit.querySelectorAll('.pitch').forEach((p,i)=>p.style.transitionDelay=rm?'0s':(i*0.12)+'s');fig.classList.add('on');
+      timers.push(setTimeout(()=>setNum('13.7',L[1].charAt(0).toUpperCase()+L[1].slice(1)),rm?0:20*120));
+    }
+  };
+  requestAnimationFrame(()=>requestAnimationFrame(go));
+}
+fig.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;
+  fig.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  fig.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==view);play()}));
+document.getElementById('cvPlay').addEventListener('click',play);
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){play();io.disconnect()}},{threshold:.35});io.observe(fig);
+}</script>
+<script>{const lz=document.querySelectorAll('.flo-lazy');const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const d=e.target;d.className='flourish-embed flourish-chart';d.dataset.src='visualisation/'+d.dataset.id;const sc=document.createElement('script');sc.src='https://public.flourish.studio/resources/embed.js';d.appendChild(sc)}),{threshold:.4});lz.forEach(d=>io.observe(d))}</script>
+<script>{
+const intro=document.getElementById('intro'),cam=document.getElementById('cam'),img=cam.querySelector('img'),go=document.getElementById('go'),hint=document.getElementById('hint');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let started=false;
+document.documentElement.classList.add('intro');
+function finish(){intro.classList.add('done');document.documentElement.classList.remove('intro');window.scrollTo(0,0);setTimeout(()=>intro.remove(),1100)}
+function walk(){if(started)return;started=true;go.disabled=true;hint.style.opacity=0;
+  img.style.transform='scale(1.75)';cam.classList.add('walk');
+  setTimeout(finish,rm?0:3300)}
+go.addEventListener('click',walk);
+document.getElementById('skip').addEventListener('click',finish);
+intro.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();walk()}if(e.key==='Escape')finish()});
+go.focus({preventScroll:true});
+}</script>
+<script>{
+const le=document.querySelector('.lede'),v=document.getElementById('clip'),snd=document.getElementById('snd'),rpl=document.getElementById('rpl');
+const io=new IntersectionObserver(es=>es.forEach(e=>{le.classList.toggle('in',e.isIntersecting)}),{threshold:.4});io.observe(le);
+let played=false;
+const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!played){played=true;v.currentTime=0}if(!v.ended)v.play().catch(()=>{rpl.hidden=false;rpl.textContent='Play'})}else v.pause()}),{threshold:.6});vo.observe(v);
+let auto=true;v.addEventListener('ended',()=>{rpl.hidden=false;rpl.textContent='Replay';const r=v.getBoundingClientRect();if(auto&&r.bottom>0&&r.top<innerHeight){auto=false;setTimeout(()=>document.querySelector('.vid').nextElementSibling.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),600)}});
+rpl.addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{});rpl.hidden=true});
+snd.addEventListener('click',()=>{v.muted=!v.muted;snd.setAttribute('aria-pressed',!v.muted);snd.textContent=v.muted?'Sound on':'Sound off';if(v.paused&&!v.ended)v.play().catch(()=>{})});
+}</script>
+<script>{
+const els=document.querySelectorAll('header .head,.keys ul,.vid figure,article figure');
+const fo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{rootMargin:'-10% 0px -10% 0px',threshold:.12});
+els.forEach(el=>{el.classList.add('fd');fo.observe(el)});
+}</script>
+<script>{
+const svg=document.getElementById('ptree'),fill=document.getElementById('pfill'),pct=document.getElementById('ppct'),msg=document.getElementById('pmsg');
+let nodes,total,cut,topped,felled=false;
+function build(){
+  let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;nodes=[];
+  function grow(x,y,a,len,w,d){const n={id:nodes.length,d,x,y,x2:x+Math.cos(a)*len,y2:y-Math.sin(a)*len,w,kids:[],lv:[]};nodes.push(n);
+    if(d<4){const k=d===0?3:(r()<.55?2:3),sp=d===0?.62:.5;for(let i=0;i<k;i++)n.kids.push(grow(n.x2,n.y2,a+(i-(k-1)/2)*sp+(r()-.5)*.3,len*(d===0?.62:.74),w*.62,d+1))}
+    if(d>=1){const c=d===1?2:d===2?4:5;for(let i=0;i<c;i++){const t=r()*6.28,rr=r()*14*(d/2);n.lv.push([n.x2+Math.cos(t)*rr,n.y2+Math.sin(t)*rr*.8,9+r()*8,.55+r()*.4])}}
+    n.wt=n.lv.length+n.kids.reduce((s,c)=>s+c.wt,0);return n}
+  const root=grow(300,505,Math.PI/2,150,26,0);total=root.wt;cut=0;topped=false;felled=false;document.getElementById('pwarn').hidden=true;
+  const g=n=>`<g class="br" data-id="${n.id}"><line class="b" x1="${n.x}" y1="${n.y}" x2="${n.x2}" y2="${n.y2}" stroke-width="${n.w}"/>${n.kids.map(g).join('')}${n.lv.map(l=>`<circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="${l[2].toFixed(1)}" style="fill:var(--leaf);fill-opacity:${l[3].toFixed(2)}"/>`).join('')}<line class="h" x1="${n.x}" y1="${n.y}" x2="${n.x2}" y2="${n.y2}" stroke-width="${Math.max(n.w,16)}"/></g>`;
+  svg.innerHTML=`<line x1="40" x2="560" y1="507" y2="507" style="stroke:var(--grey);stroke-width:4"/><rect x="262" y="503" width="76" height="8" style="fill:var(--grey)"/>`+g(root);
+  update();
+}
+function update(){const p=Math.round(cut/total*100);pct.textContent=p+'%';fill.style.width=p+'%';
+  fill.style.background=p>35?'var(--cut)':p>25?'#d98a1c':'var(--leaf)';
+  msg.textContent=topped?`Topping: ${p}% of the crown is gone. Cuts like this are a common sight on Taipei's streets.`:p===0?'Tap a branch to cut it.':p<=25?'Within the 25% guideline.':p<=35?'Over 25%: allowed only for fast-growing species (35%).':p<70?'Beyond the guideline. The tree has lost much of its shade.':'Most of the crown is gone. This is close to topping.'}
+function cutNode(el){const n=nodes[+el.dataset.id];if(n.d===0){if(felled)return;felled=true;cut=total;svg.querySelectorAll('.fall').forEach(x=>x.remove());el.classList.add('felled');update();msg.textContent='';const w=document.getElementById('pwarn');w.hidden=false;return}
+  cut+=n.wt;el.classList.remove('hl');el.classList.add('fall');setTimeout(()=>el.remove(),900);update()}
+svg.addEventListener('click',e=>{const el=e.target.closest('.br');if(el&&!felled&&!el.classList.contains('fall'))cutNode(el)});
+svg.addEventListener('pointerover',e=>{svg.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const el=e.target.closest('.br');if(el&&!felled&&e.pointerType==='mouse')el.classList.add('hl')});
+svg.addEventListener('pointerleave',()=>svg.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));
+document.getElementById('pcut').addEventListener('click',()=>{const c=[...svg.querySelectorAll('.br:not(.fall)')].filter(el=>{const n=nodes[+el.dataset.id];return n.d>=3});if(c.length&&!felled)cutNode(c[Math.floor(Math.random()*c.length)])});
+document.getElementById('ptop').addEventListener('click',()=>{build();topped=true;svg.querySelectorAll('.br').forEach(el=>{if(nodes[+el.dataset.id].d===2)cutNode(el)});update()});
+document.getElementById('preset').addEventListener('click',build);
+build();
+}</script>
+<script>{
+const svg=document.getElementById('gsvg'),log=document.getElementById('glog'),dig=document.getElementById('gdig'),plant=document.getElementById('gplant'),ff=document.getElementById('gff');
+const M=70,GY=250,SL=14,PD=70,CX=300,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,planted,t,raf,said;
+const area=()=>w*w,cls=()=>area()<1.5?0:area()<4?1:2;
+function reset(){cancelAnimationFrame(raf);w=.5;planted=false;t=0;said={};dig.disabled=false;plant.disabled=false;ff.disabled=true;log.innerHTML='<li>Tap the pit or press “Dig wider”. Most guidelines ask for at least 1.5 m².</li>';stat();draw()}
+function stat(){document.getElementById('garea').textContent=area().toFixed(2).replace(/\.?0+$/,'')+' m²';document.getElementById('gsize').textContent=`${w.toFixed(2)} m × ${w.toFixed(2)} m, 1 m deep`;document.getElementById('gfill').style.width=Math.min(100,area()/6.25*100)+'%';document.getElementById('gyear').textContent=Math.floor(t)}
+function say(k,y,txt,bad){if(said[k])return;said[k]=1;if(!log.dataset.run){log.innerHTML='';log.dataset.run=1}log.insertAdjacentHTML('beforeend',`<li class="${bad?'bad':''}"><b>Year ${y}</b>${txt}</li>`)}
+function draw(){
+  const hw=w/2*M,c=cls(),reach=Math.min(planted?(8+t*7):0,400);
+  const esc=Math.max(0,reach-hw)*[1,.45,.1][c];
+  const lift=Math.min(30,esc*.24);
+  let rot=0,lean=0;
+  if(t>=20){const p=Math.min(1,(t-20)/2.2);rot=c===0?(p<.35?Math.sin(p*40)*6:Math.min(84,(p-.35)/.65*84)):c===1?Math.sin(p*30)*6*(1-p)+5*p:Math.sin(p*30)*3*(1-p)}
+  const h=planted?Math.min(110,26+t*4):0,R=planted?Math.min(80,10+t*3.4):0,tw=planted?Math.min(18,3+t*.7):0;
+  const sick=c===0&&t>12?Math.min(1,(t-12)/5):0;
+  const leaf=sick?`color-mix(in srgb,#b8a23a ${Math.round(sick*80)}%,var(--leaf))`:'var(--leaf)';
+  let g=`<rect x="0" y="0" width="600" height="${GY}" class="gk-sky"/>`;
+  g+=`<rect x="0" y="${GY}" width="600" height="${400-GY}" class="gk-soil"/>`;
+  g+=`<rect x="${CX-hw}" y="${GY}" width="${hw*2}" height="${PD}" class="gk-pit"/>`;
+  g+=`<text x="${CX}" y="${GY+PD+18}" text-anchor="middle" style="fill:#6e5a2e;font-size:12px">compacted soil</text>`;
+  if(planted){const roots=[[10,1],[26,.8],[44,.6],[60,.4]];let rp='';
+    for(const s of[-1,1])roots.forEach(([d,k],i)=>{const r=reach*(1-i*.08),inX=Math.min(r,hw),y=GY+6+d*Math.min(1,r/hw);
+      let pts=`${CX},${GY+4} ${CX+s*inX},${y}`;const e=esc*k;
+      if(e>0&&r>hw){const up=Math.min(e,y-(GY+SL+2));pts+=` ${CX+s*hw},${y-up}`;if(e>up)pts+=` ${CX+s*(hw+Math.min(e-up,300-hw)*.5)},${GY+SL+2-lift*.7} ${CX+s*(hw+Math.min(e-up,300-hw))},${GY+SL+2-lift*.2}`}
+      rp+=`<polyline points="${pts}" class="gk-root" stroke-width="${Math.max(1.5,tw*.35*k)}" stroke-linecap="round" stroke-linejoin="round"/>`});
+    g+=rp}
+  const TW=46,span=esc*.9+40,li=d=>lift*Math.max(0,1-d/span)**.8;
+  for(const s of[-1,1])for(let i=0;;i++){const a=hw+i*TW;if(a>=300)break;const b=Math.min(300,a+TW),la=li(a-hw+6),lb=li(b-hw)*.55,xa=CX+s*a,xb=CX+s*b;
+    g+=`<polygon points="${xa},${GY-la} ${xb},${GY-lb} ${xb},${GY+SL-lb} ${xa},${GY+SL-la}" class="gk-slab"/>`;
+    if(la>3)g+=`<path d="M${xa+s*TW*.45} ${GY-(la+lb)/2-1} l${s*5} 5 l${-s*6} 4 l${s*4} 5" class="gk-crack"/>`}
+  g+=`<rect x="${CX-hw}" y="${GY-2}" width="${hw*2}" height="4" class="gk-pit"/>`;
+  if(!planted)g+=`<rect class="hitpit" x="${CX-hw-20}" y="${GY-30}" width="${hw*2+40}" height="${PD+40}" fill="transparent" style="cursor:pointer"/>`;
+  if(planted){g+=`<g transform="rotate(${rot} ${CX} ${GY})"><rect x="${CX-tw/2}" y="${GY-h}" width="${tw}" height="${h}" class="gk-trunk" rx="${tw/3}"/>`;
+    [[0,0,1],[-.55,.25,.72],[.55,.25,.72],[-.3,-.35,.7],[.32,-.32,.68]].forEach(([dx,dy,k])=>g+=`<circle cx="${CX+dx*R}" cy="${GY-h+dy*R}" r="${R*k}" style="fill:${leaf};fill-opacity:.9"/>`);g+='</g>'}
+  if(t>=20&&t<23)for(let i=0;i<9;i++){const x=(i*83+t*900)%700-50;g+=`<line x1="${x}" y1="${30+i*22}" x2="${x+60}" y2="${36+i*22}" class="gk-wind"/>`}
+  svg.innerHTML=g;
+  const hp=svg.querySelector('.hitpit');if(hp)hp.addEventListener('click',widen);
+}
+function widen(){if(planted||w>=2.5)return;w=Math.min(2.5,w+.25);stat();draw()}
+function events(){const c=cls(),y=Math.floor(t),hw=w/2*M,hitY=Math.max(1,Math.ceil((hw-8)/7));
+  if(t>=hitY)say('wall',hitY,c===2?'Roots reach the pit walls and keep spreading through good soil.':'Roots reach the pit walls and turn up toward the paving.',c===0);
+  if(c===0){if(t>=hitY+3)say('heave',hitY+3,'Roots lift and crack the paving.',1);if(t>=12)say('sick',12,'The crown outgrows its roots: the tree is top-heavy, leaves yellow, decay can set in.',1)}
+  if(c===1&&t>=hitY+6)say('heave',hitY+6,'Some roots push under the paving.',1);
+  if(t>=20)say('ty',20,'A typhoon hits.',0);
+  if(t>=22.2)say('end',22,c===0?'The tree topples.':c===1?'The tree survives, leaning. It meets the 1.5 m² minimum, but a large tree outgrows it.':'The tree rides out the storm. 4 m² is what the Taoyuan manual asks for a large tree.',c===0)}
+function run(){ff.disabled=true;const t0=performance.now()-t/25*7000;
+  const step=now=>{t=rm?25:Math.min(25,(now-t0)/7000*25);stat();draw();events();if(t<25)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+dig.addEventListener('click',widen);
+plant.addEventListener('click',()=>{planted=true;dig.disabled=true;plant.disabled=true;ff.disabled=false;draw();say('plant',0,`Sapling planted in a ${area().toFixed(2).replace(/\.?0+$/,'')} m² pit.`,0)});
+ff.addEventListener('click',run);
+document.getElementById('greset').addEventListener('click',()=>{delete log.dataset.run;reset()});
+reset();
+}</script>
+<script>{const v=document.getElementById('yv');const o=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.3});o.observe(v)}</script>
+</body>
+</html>
