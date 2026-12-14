@@ -211,7 +211,7 @@ html.intro .hero img,html.intro .head *,html.intro h1 .w,html.intro .keys li{ani
 <p>"People were informed when construction was already about to start." A young man, a member of the Green Party, Wang Cheng-Ting, also stood up and shouted at city officials: "What you did was wrong, the process was flawed, and the Taipei City Government can't just hide!" The crowd joined in. The speech was recorded and posted on social media later. It quickly spread and gained attention.</p>
 <p>The case of Meilun Park is not an individual case, but a part of a long-standing controversy. Since summer, citizens have noticed that more and more trees have been pruned or transplanted incorrectly, or even cut down, including older, beloved trees in local neighbourhoods. According to statistics revealed by the city councilor Hung Wang-Cheng, in 2024 there were 1,425 trees removed, and the number rose to 2,691 in 2025.</p>
 
-<figure class="wide"><div class="flo-lazy" data-id="31167430" style="min-height:560px"><noscript><img src="https://public.flourish.studio/visualisation/31167430/thumbnail" width="100%" alt="chart visualization" /></noscript></div></figure>
+<figure class="wide"><div class="flo-lazy" data-id="31167430" style="min-height:480px"><noscript><img src="https://public.flourish.studio/visualisation/31167430/thumbnail" width="100%" alt="chart visualization" /></noscript></div></figure>
 
 <p>People were worried, and speculations grew. In mid-July, posts on Threads suggested more than 4,000 trees were cut in the last two years to clear the way for drone surveillance from China.</p>
 <p>The city government debunked the rumors, but the denials backfired. More netizens posted photos of trees being pruned or cut down on social media, claiming that Mayor Chiang Wan-an was doing this deliberately.</p>
@@ -260,7 +260,7 @@ html.intro .hero img,html.intro .head *,html.intro h1 .w,html.intro .keys li{ani
 <p>Teddy Lin, an independent city councilor candidate who has repeatedly criticized the management of street trees on social media, cited a tree at the intersection of Fujin Street and Sanmin Road as an example. "The contractors don't really follow these rules. They always use typhoon prevention, emergency safety, all sorts of excuses to cut trees. But behind it, it's very political." He alleged that one of the branches was cut off not because it was at risk of falling, but because a politician had ordered it.</p>
 <p>In cases of improper or mistaken cutting, Teddy Lin pointed out, the penalties are a mere slap on the wrist for contractors. According to public tender records, the budget for street tree pruning in 2026 is over 2 billion, with four contractors winning the contracts. Moreover, in the past six years, records show that nearly the same pruning contractors have won the contracts each time, with renewals being the norm. "If I'm a contractor and I get fined a little over NT$200,000, that's cheap — a great deal," said Teddy Lin. "And we can keep cutting all the way until 2028."</p>
 
-<figure class="wide"><div class="flo-lazy" data-id="31167913" style="min-height:560px"><noscript><img src="https://public.flourish.studio/visualisation/31167913/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+<figure class="wide"><div class="flo-lazy" data-id="31167913" style="min-height:480px"><noscript><img src="https://public.flourish.studio/visualisation/31167913/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
   <figcaption>Although budgets for tree care and pruning have increased, tree advocates still question the quality of the work.</figcaption></figure>
 
 <p>The officials claimed most of the removals of trees were due to disasters or diseases such as brown root rot. Shen said the government has to weigh the risk of tree felling: "It's better to just cut down every tree that raises any concern, instead of paying state compensation afterwards."</p>
@@ -340,7 +340,7 @@ fig.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{view
 document.getElementById('cvPlay').addEventListener('click',play);
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){play();io.disconnect()}},{threshold:.35});io.observe(fig);
 }</script>
-<script>{const lz=document.querySelectorAll('.flo-lazy');const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const d=e.target;d.className='flourish-embed flourish-chart';d.dataset.src='visualisation/'+d.dataset.id;const sc=document.createElement('script');sc.src='https://public.flourish.studio/resources/embed.js';d.appendChild(sc)}),{threshold:.4});lz.forEach(d=>io.observe(d))}</script>
+<script>{const lz=document.querySelectorAll('.flo-lazy');const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const d=e.target;d.innerHTML=`<iframe src="https://flo.uri.sh/visualisation/${d.dataset.id}/embed" title="Interactive chart" class="flourish-embed-iframe" frameborder="0" scrolling="no" style="width:100%;height:480px;border:0" sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>`}),{threshold:.4});lz.forEach(d=>io.observe(d))}</script>
 <script>{
 const intro=document.getElementById('intro'),cam=document.getElementById('cam'),img=cam.querySelector('img'),go=document.getElementById('go'),hint=document.getElementById('hint');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let started=false;
@@ -450,5 +450,6 @@ document.getElementById('greset').addEventListener('click',()=>{delete log.datas
 reset();
 }</script>
 <script>{const v=document.getElementById('yv');const o=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.3});o.observe(v)}</script>
+<script>addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){return}}if(!d||d.sender!=='Flourish'||!(+d.height>0))return;document.querySelectorAll('iframe.flourish-embed-iframe').forEach(f=>{if(f.contentWindow===e.source){f.style.height=Math.ceil(+d.height)+'px';f.parentNode.style.minHeight='0'}})})</script>
 </body>
 </html>
